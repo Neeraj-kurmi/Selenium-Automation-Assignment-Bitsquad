@@ -21,15 +21,15 @@ public class BaseTest {
 
         ChromeOptions options = new ChromeOptions();
 
-        // 1️⃣ Run in Incognito (MOST IMPORTANT)
+        //  Run in Incognito (MOST IMPORTANT)
         options.addArguments("--incognito");
 
-        // 2️⃣ Disable password bubbles & notifications
+        //  Disable password bubbles & notifications
         options.addArguments("--disable-save-password-bubble");
         options.addArguments("--disable-notifications");
         options.addArguments("--disable-infobars");
 
-        // 3️⃣ Disable ALL password services
+        //  Disable ALL password services
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
@@ -42,10 +42,10 @@ public class BaseTest {
         driver.get("https://www.saucedemo.com/");
     }
 
-//    @AfterClass
-//    public void tearDown() {
-//        if (driver != null) {
-//            driver.quit();
-//        }
-//    }
+   @AfterClass
+   public void tearDown() {
+       if (driver != null) {
+           driver.quit();
+       }
+   }
 }
